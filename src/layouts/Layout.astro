@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  lang: "ar" | "en";
+  description?: string;
+}
+
+const { title, lang, description = "عيادة أسنان متخصصة | Dental Clinic" } = Astro.props;
+const dir = lang === "ar" ? "rtl" : "ltr";
+const fontClass = lang === "ar" ? "font-cairo" : "font-inter";
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class={`${fontClass} antialiased`} style={lang === "ar" ? "font-family: 'Cairo', sans-serif;" : "font-family: 'Inter', sans-serif;"}>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  .font-cairo {
+    font-family: 'Cairo', sans-serif;
+  }
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+</style>
